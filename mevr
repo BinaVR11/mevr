@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARI Tabletop · Guantes holográficos VR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","gsap":"https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js"}}</script>
+</head><body>
+<div id="hud">
+  <button id="dbgToggle" aria-expanded="true">Diagnóstico</button>
+  <pre id="dbg"></pre>
+  <p id="status">Listo. Mueve el ratón para apuntar.</p>
+  <p id="help">M reloj · T tema · Espacio pinch · F pose mano derecha · R rayo · [ ] altura mesa · , . distancia mesa · D diagnóstico</p>
+</div>
+<div id="vignette"></div>
+<script type="module" src="main.js"></script>
+</body></html>
