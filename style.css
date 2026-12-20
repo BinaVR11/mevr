@@ -1,0 +1,16 @@
+:root{--accent:#2de2ff}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#04070b;overflow:hidden;font-family:Sora,system-ui,sans-serif;color:#d8f6ff}
+canvas{display:block}
+#hud{position:fixed;left:12px;top:12px;max-width:340px;font-size:12px;line-height:1.5;z-index:5;pointer-events:none}
+#hud button{pointer-events:auto;background:#07121acc;color:var(--accent);border:1px solid var(--accent);border-radius:6px;padding:4px 10px;font:inherit;cursor:pointer}
+#hud button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#dbg{margin:6px 0;padding:8px;background:#05090fcc;border-left:2px solid var(--accent);white-space:pre-wrap;font:11px/1.45 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+#dbg.hidden{display:none}
+#status{margin:4px 0;color:var(--accent)}
+#help{margin:0;opacity:.6}
+#vignette{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle,transparent 30%,var(--accent) 140%)}
+#vignette.flash{animation:pulse 1.2s ease-out}
+@keyframes pulse{0%{opacity:.55}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){#vignette.flash{animation:none}}
+.vrbtn{font-family:Sora,system-ui,sans-serif}
