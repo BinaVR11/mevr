@@ -50,11 +50,11 @@ gsap.fromTo(scan.scale, { x: 1, y: 1 }, { x: 3.5, y: 3.5, duration: 3, repeat: -
 gsap.fromTo(scan.material, { opacity: .6 }, { opacity: 0, duration: 3, repeat: -1, ease: 'power1.in' });
 const pyl = new THREE.CylinderGeometry(.012, .025, .22, 8), emit = new THREE.SphereGeometry(.02, 10, 8), pm = new THREE.MeshStandardMaterial({ color: 0x0d141c, metalness: .9, roughness: .3 }), em = mk(true, { opacity: 1 });
 for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2, g = new THREE.Group(); g.position.set(Math.cos(a) * .82, .1, Math.sin(a) * .82);
-  g.add(new THREE.Mesh(pyl, pm), Object.assign(new THREE.Mesh(emit, em), { position: new THREE.Vector3(0, .13, 0) })); table.add(g); }
+  const e = new THREE.Mesh(emit, em); e.position.set(0, .13, 0); g.add(new THREE.Mesh(pyl, pm), e); table.add(g); }
 
 // ── Entorno: suelo, grilla, pilares, luces, lluvia ────────────────
 const floor = new THREE.Mesh(new THREE.CircleGeometry(14, 64), new THREE.MeshStandardMaterial({ color: 0x06090d, metalness: .85, roughness: .22 })); floor.rotation.x = -Math.PI / 2; scene.add(floor);
-const gm = mk(true, { opacity: .35 }), grid = new THREE.GridHelper(28, 56, 0xffffff, 0xffffff); grid.material = gm; grid.position.y = .002; scene.add(grid);
+const gm = new THREE.LineBasicMaterial({ color: T0.accent, vertexColors: true, transparent: true, opacity: .35, depthWrite: false }); tint.push(gm); const grid = new THREE.GridHelper(28, 56, 0xffffff, 0xffffff); grid.material = gm; grid.position.y = .002; scene.add(grid);
 const pc = 24, pil = new THREE.InstancedMesh(new THREE.BoxGeometry(.3, 1, .3), pm, pc), strip = new THREE.InstancedMesh(new THREE.BoxGeometry(.04, 1, .04), mk(true, { opacity: 1 }), pc), M = new THREE.Matrix4();
 for (let i = 0; i < pc; i++) { const a = i / pc * Math.PI * 2, h = 3 + Math.random() * 5, x = Math.cos(a) * 9, z = Math.sin(a) * 9;
   pil.setMatrixAt(i, M.compose(new THREE.Vector3(x, h / 2, z), new THREE.Quaternion(), new THREE.Vector3(1, h, 1)));
@@ -63,7 +63,8 @@ scene.add(pil, strip);
 const lights = [new THREE.PointLight(T0.accent, 1.6, 6), new THREE.DirectionalLight(T0.accent, .6)]; lights[0].position.set(0, 2, tZ); lights[1].position.set(2, 4, 2);
 scene.add(...lights, new THREE.HemisphereLight(0x6f8aa8, 0x05070a, .5));
 const RN = 1800, rp = new Float32Array(RN * 3); for (let i = 0; i < RN; i++) rp.set([(Math.random() - .5) * 20, Math.random() * 10, (Math.random() - .5) * 20], i * 3);
-const rain = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(rp, 3)), mk(true, { size: .025, opacity: .75 })); rain.userData.boost = 1; rain.frustumCulled = false; scene.add(rain);
+const rainMat = new THREE.PointsMaterial({ color: T0.accent, size: .03, transparent: true, opacity: .75, depthWrite: false }); tint.push(rainMat);
+const rain = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(rp, 3)), rainMat); rain.userData.boost = 1; rain.frustumCulled = false; scene.add(rain);
 const pulse = new THREE.Mesh(new THREE.RingGeometry(.97, 1, 96), mk(true, { opacity: 0, side: THREE.DoubleSide })); pulse.rotation.x = -Math.PI / 2; pulse.position.y = .03; pulse.visible = false; scene.add(pulse);
 
 // ── Sistemas ──────────────────────────────────────────────────────
